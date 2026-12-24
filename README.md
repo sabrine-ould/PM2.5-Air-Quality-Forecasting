@@ -1,239 +1,88 @@
-# 🌍 PM2.5 Air Quality Forecasting
-### Mediterranean Basin · 2016–2026
+# PM2.5 Air Quality Forecasting — Mediterranean Basin (2016–2026)
 
-<p align="center">
-  <strong>A Data Science Project for Daily Air Quality Analysis and Forecasting</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Project-Data%20Science-2563EB?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Model-MLP-7C3AED?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Task-Regression-059669?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Region-Mediterranean-EA580C?style=for-the-badge" />
-</p>
+**Master 1 Data Science · University of Algiers 1 · Academic Year 2026–2027**  
+**Model Group:** G14 — Multi-Layer Perceptron (`mlp_pm25`)  
+**Team:** MESSAOUDI Assia Maroua · OULD AROUSSI Sabrine Hiba · MEKEDEM Bouchra Imene · MEHENI Samia Ines
 
 ---
 
-## 📌 01 · Project Overview
+## 1. Project Overview
 
-Air pollution is a major environmental challenge, particularly in densely populated and urban regions. Fine particulate matter (**PM2.5**) is an important air-quality indicator due to its potential impact on human health.
+This repository implements the complete, leakage-free **Part 1 (EDA & Temporal Diagnostics)** and **Part 2 (Modeling, Robustness, Statistical Analysis, Controlled Ablation, Explainability, and Future Test Evaluation)** workflow for daily surface **PM2.5 forecasting (µg/m³)** across 80 Mediterranean monitoring stations using the professor-provided shared cleaned dataset (`Data/processed/shared_cleaned_dataset.csv`, 40,393 rows) and unchanged 5-fold cross-validation splits (`folds_temporal.json`, `folds_spatial.json`, `folds_standard.json`).
 
-This project focuses on the **analysis and forecasting of daily surface PM2.5 concentrations across the Mediterranean Basin**, using historical air-quality observations, satellite-derived information, and meteorological variables.
+---
 
-The project emphasizes reliable temporal analysis, leakage-free preprocessing, and rigorous model evaluation to assess forecasting performance and generalization.
+## 2. Headline Results (`mlp_pm25`, Seed = 42)
 
-## 🎯 02 · Objectives
+- **Selected G14 Architecture (50 Optuna-TPE Trials):** `hidden_layer_sizes=(256, 128)`, `activation='relu'`, `solver='adam'`, `learning_rate_init=1e-4`, `alpha=1.0`, `batch_size=256`, `early_stopping=True`, `max_iter=150`, with fold-wise median imputation + Sentinel-5P missingness indicators + `RobustScaler`.
+- **5-Fold Temporal CV (Primary):** **RMSE = `10.0558 ± 3.1424 µg/m³`** (95% CI `[7.672, 12.533]`), MAE = `4.6876`, R² = `0.0367`, MASE = `0.9305` — **#1 of 7 benchmarked models**.
+- **5-Fold Spatial CV (Unseen Stations):** RMSE = `9.9136 ± 2.0251 µg/m³`, MAE = `4.6630`, R² = `0.0561`; median unseen-station RMSE = **`6.143 µg/m³`** across 71 stations.
+- **Diagnostic Random CV & Optimism Gaps:** RMSE = `9.7758 ± 2.1392 µg/m³` (`Random − Temporal = -0.2800 µg/m³`; `Random − Spatial = -0.1378 µg/m³`).
+- **Independent Future Test (2025-01-01 to 2026-04-06, n = 9,221):** **RMSE = `6.2932 µg/m³`** `[5.930, 6.786]`, **MAE = `4.2636 µg/m³`** `[4.171, 4.361]`, **R² = `0.1696`**, **sMAPE = `45.98%`**, **MASE = `0.7980`** — **#1 across every metric** (Holm-adjusted paired Wilcoxon *p* ≤ `1.17e-4` vs. Dummy, Lasso, Ridge, HistGradientBoosting, and Extra Trees).
+- **Robustness & Explainability:** Training-size plateau reached at **50%**; cross-scheme permutation stability passes all thresholds (**Spearman ρ = 0.81–0.95 > 0.80**, **Top-5 Jaccard = 0.67–1.00 > 0.60**); compact footprint (`0.84 MB`, `36,097` weights, `2.18 µs/sample` inference).
 
-The main objectives of this project are to:
+---
 
-- Explore the spatial and temporal characteristics of PM2.5 concentrations.
-- Investigate missing values, duplicates, outliers, and data quality.
-- Analyze temporal trends, seasonal patterns, and autocorrelation.
-- Study relationships between PM2.5 and atmospheric or meteorological predictors.
-- Apply preprocessing and feature engineering while preventing data leakage.
-- Develop an MLP-based regression model for daily PM2.5 forecasting.
-- Evaluate predictive performance using appropriate validation strategies.
-- Investigate model robustness and feature-importance stability.
-- Ensure that experiments are reproducible and scientifically documented.
-
-## 📊 03 · Dataset
-
-**Dataset:** Air Quality – Mediterranean Basin (2016–2026)
-
-The dataset combines air-quality observations with meteorological and atmospheric variables.
-
-### Variables overview
-
-| Category | Variables |
-|:---|:---|
-| 🎯 Target | PM2.5 |
-| 🌡️ Meteorological | Temperature, Pressure, Wind U, Wind V |
-| 🛰️ Atmospheric | NO2, CO, O3, AOD |
-| 📍 Identification | Date, Station, Latitude, Longitude |
-
-<p align="center">
-  <strong>Prediction Target</strong><br/>
-  Daily surface PM2.5 concentration<br/>
-  <code>µg/m³</code>
-</p>
-
-## 🧪 04 · Methodology
-
-The project follows a structured data science workflow.
-
-### ① Exploratory Data Analysis
-
-- Dataset overview and descriptive statistics.
-- Missing-value and outlier investigation.
-- Distribution and correlation analysis.
-- PM2.5 concentration patterns.
-
-### ② Temporal Analysis
-
-- Timestamp regularity and missing dates.
-- Autocorrelation and stationarity analysis.
-- Monthly, yearly, and seasonal patterns.
-- Temporal drift and lead–lag relationships.
-
-### ③ Preprocessing & Feature Engineering
-
-- Data cleaning and quality checks.
-- Missing-data treatment.
-- Temporal feature construction.
-- Leakage prevention and station-aware processing.
-
-### ④ Model Development & Evaluation
-
-The project develops and evaluates a **Multi-Layer Perceptron (MLP)** neural network for daily PM2.5 forecasting.
-
-The model uses available atmospheric, meteorological, and justified temporal features to learn nonlinear relationships associated with PM2.5 concentrations.
-
-## 🤖 05 · Forecasting Model
-
-<p align="center">
-  <strong>MLP — Multi-Layer Perceptron</strong>
-</p>
-
-An MLP is a feedforward artificial neural network composed of interconnected layers of neurons. It can learn nonlinear relationships between input variables and a continuous target.
-
-For this project, the MLP is used as a regression model to estimate daily surface PM2.5 concentrations.
-
-## 📈 06 · Evaluation Metrics
-
-Model performance will be assessed using the following regression metrics:
-
-| Metric | Description |
-|:---:|:---|
-| **MAE** | Mean Absolute Error |
-| **RMSE** | Root Mean Squared Error |
-| **R²** | Coefficient of Determination |
-
-Validation and test results will be reported separately to avoid misleading performance estimates.
-
-## 📁 07 · Project Structure
+## 3. Repository Structure
 
 ```text
-PM2.5-Air-Quality-Forecasting/
-.
-├── data/
-│   ├── raw/
-│   └── processed/
-├── figures/
-│   └── slides/
+PM2.5-Air-Quality-Forecasting-main/
+├── Data/processed/shared_cleaned_dataset.csv   # Professor-provided cleaned dataset
 ├── folds/
+│   ├── folds_temporal.json                     # Official 5-fold TimeSeriesSplit (1-day gap)
+│   ├── folds_spatial.json                      # Official 5-fold GroupKFold by station
+│   └── folds_standard.json                     # Official 5-fold diagnostic random CV
 ├── notebooks/
 │   ├── 01_eda.ipynb
-│   └── 02_timeseries.ipynb
-├── presentation/
-│   └── Part1_EDA_Presentation.pptx
-├── results/
-│   ├── Exploratory_Data.csv
-│   └── Exploratory_temporal.csv
-├── scripts/
-│   └── run_eda.py
+│   ├── 02_timeseries.ipynb
+│   └── 03_test_models.ipynb                    # Executed Part 2 modeling & verification notebook
 ├── src/
-│   ├── config.py
-│   ├── features.py
-│   ├── preprocessing.py
-│   └── splits.py
-├── .gitignore
-├── README.md
-└── requirements.txt
+│   ├── config.py                               # Paths, SEED=42, official protocol constants
+│   ├── splits.py                               # Read-only loader & leakage verification for folds
+│   ├── mlp_model.py                            # Leakage-free G14 MLP pipeline & search space
+│   ├── models.py                               # 7-model benchmark registry
+│   ├── tuning.py                               # 50-trial Optuna-TPE search & hyperparameters.csv
+│   ├── train.py                                # 3-scheme CV training, results.csv, experiments.csv
+│   ├── robustness.py                           # 10%–100% training size, station map, Top-3 HP robustness
+│   ├── ablation.py                             # 3-axis controlled ablation (feature/preprocessing/CV)
+│   ├── explainability.py                       # 10-repeat permutation importance, stability & local cases
+│   └── test_evaluation.py                      # Future test evaluation & Wilcoxon/Holm comparisons.csv
+├── scripts/
+│   ├── run_eda.py
+│   ├── run_training.py
+│   ├── run_ablation.py
+│   ├── run_explicability.py
+│   └── run_evaluation.py
+├── Results/                                    # All 9 standardized CSVs (+ Results/consolidated/)
+├── figures/                                    # All high-resolution (300 DPI) Part 1 & Part 2 figures
+├── reports/technical_report.pdf                # 15-section English technical report (12 pages + appendices)
+├── Presentation/slides.pdf                     # 14-slide 15-minute oral defense deck
+├── main.py                                     # Full end-to-end Part 2 runner
+└── requirements.txt                            # Exact pinned dependency versions
 ```
 
-<sub>Note: The structure should be updated to reflect the final repository contents.</sub>
+---
 
-## ⚙️ 08 · Installation
-
-### Step 1 — Clone the repository
-
-```bash
-git clone https://github.com/sabrine-ould/PM2.5-Air-Quality-Forecasting.git
-```
-
-### Step 2 — Navigate to the project directory
-
-```bash
-cd PM2.5-Air-Quality-Forecasting
-```
-
-### Step 3 — Create a virtual environment
+## 4. Installation & Reproduction
 
 ```bash
 python -m venv venv
-```
-
-### Step 4 — Install dependencies
-
-```bash
+# Windows: venv\Scripts\activate  |  Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## ▶️ 09 · Execution
-
-Run the analysis scripts from the project root directory.
-
-**Exploratory Data Analysis**
+### Run the Full Part 2 Pipeline End-to-End
 
 ```bash
-python src/Exploratory_Data.py
+python main.py
 ```
 
-**Temporal Analysis**
+### Or Run Stage by Stage
 
 ```bash
-python src/Exploratory_temporal.py
+python -m scripts.run_training       # 50-trial Optuna-TPE + 7-model 3-protocol CV
+python -m src.robustness             # Training-size (10%–100%), spatial map, Top-3 HP robustness
+python -m scripts.run_ablation       # Controlled 3-axis ablation study
+python -m scripts.run_explicability  # Permutation importance, ranking stability, Top-3 local cases
+python -m scripts.run_evaluation     # Independent 2025–2026 future test + Wilcoxon comparisons
 ```
-
-Run the remaining preprocessing, training, and evaluation scripts according to their final names and execution order.
-
-## 📦 10 · Outputs
-
-The project generates structured outputs for analysis and reproducibility.
-
-| Output | Description |
-|:---|:---|
-| `Exploratory_Data.csv` | Exploratory analysis results |
-| `Exploratory_temporal.csv` | Temporal analysis results |
-| `results.csv` | Model evaluation results |
-| `hyperparameters.csv` | Hyperparameter configurations |
-| `feature_importance.csv` | Feature-importance results |
-| `comparisons.csv` | Experimental comparisons |
-| `experiments.csv` | Experiment records |
-| `ablation.csv` | Ablation-study results |
-| `ranking_stability.csv` | Feature-ranking stability |
-
-Additional figures and diagnostic outputs are organized under the `Results/` directory.
-
-## 🔬 11 · Reproducibility
-
-To support reproducible experiments, the project follows these practices:
-
-- Record software and library versions.
-- Fix random seeds where applicable.
-- Save and reuse validation splits.
-- Fit preprocessing transformations using training data only.
-- Keep the future test period separate from model development.
-- Document model configurations and evaluation results.
-
-## 👥 12 · Team & Academic Information
-
-<p align="center">
-  <strong>GROUP G8</strong><br/>
-  Master 1 · Data Science<br/>
-  University of Algiers 1<br/>
-  Academic Year 2026–2027
-</p>
-
-## 📚 13 · Acknowledgements
-
-This project is conducted as part of the Master 1 Data Science curriculum.
-
----
-
-<p align="center">
-  <strong>PM2.5 AIR QUALITY FORECASTING</strong><br/>
-  <sub>Data Science · Machine Learning · Environmental Analysis</sub>
-</p>
-
-
