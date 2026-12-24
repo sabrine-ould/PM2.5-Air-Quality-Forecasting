@@ -1,0 +1,121 @@
+model_id,model_group,ablation_axis,variant,cv_scheme,cv_fold,metric,value,delta_vs_full,delta_ci_lower,delta_ci_upper,random_state,notes
+mlp_pm25,G14,feature_group,remove_AOD,temporal,0,rmse,7.758587363122004,0.06632464461642407,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,temporal,1,rmse,11.868473279936534,0.050763569194703706,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,temporal,2,rmse,14.369528644467207,-0.016010524446016916,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,temporal,3,rmse,6.674270305573406,0.0814107079051869,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,temporal,4,rmse,9.821110491789641,0.030675990847981893,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,temporal,-1,rmse,10.098394016977759,0.04263287762365593,0.011968827937379595,0.06924685484758512,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,0,rmse,11.366174149715702,0.03926344162550777,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,1,rmse,11.437733240536108,0.015059229859367917,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,2,rmse,11.45892331271995,0.03294808297676255,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,3,rmse,7.872428516497699,0.10844424759312066,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,4,rmse,7.728018191035672,0.09946401342138511,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_AOD,spatial,-1,rmse,9.972655482101025,0.0590358030952288,0.02705561345955374,0.09154896783550193,42,Removed satellite AOD
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,0,rmse,7.813649688646043,0.12138697014046329,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,1,rmse,11.856277930080756,0.0385682193389254,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,2,rmse,14.324511342907227,-0.0610278260059971,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,3,rmse,6.700799465549195,0.10793986788097598,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,4,rmse,9.729996402310865,-0.060438098630793746,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,temporal,-1,rmse,10.085046965898817,0.029285826544714767,-0.04075478051189059,0.09944437907636079,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,0,rmse,11.32851834232445,0.001607634234256139,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,1,rmse,11.50423170063642,0.0815576899596806,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,2,rmse,11.471691434443388,0.045716204700200436,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,3,rmse,7.872819760701867,0.10883549179728824,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,4,rmse,7.731331131890345,0.10277695427605771,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_NO2_CO_O3,spatial,-1,rmse,9.981718473999294,0.06809879499349662,0.030663212335805313,0.1009565164212745,42,Removed Sentinel-5P gas block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,0,rmse,8.54883502449293,0.8565723059873509,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,1,rmse,11.812724938436276,-0.004984772305554941,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,2,rmse,14.562503908939233,0.17696474002600837,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,3,rmse,6.846065624780512,0.25320602711229334,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,4,rmse,9.756807751750848,-0.033626749190810656,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,temporal,-1,rmse,10.30538744967996,0.24962631032585741,0.019948339406655434,0.5580024490611326,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,0,rmse,11.422408409022061,0.09549770093186716,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,1,rmse,11.440202756063593,0.017528745386853117,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,2,rmse,11.70997914201428,0.2840039122710927,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,3,rmse,7.803282327157374,0.039298058252795975,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,4,rmse,7.914385705724962,0.28583152811067514,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,remove_meteo,spatial,-1,rmse,10.058051667996454,0.14443198899065682,0.041830261642233066,0.24630267000324757,42,Removed meteorological block
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,0,rmse,7.650116251129257,-0.042146467376323216,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,1,rmse,11.804662639576723,-0.013047071165107837,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,2,rmse,14.376301291129325,-0.009237877783899506,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,3,rmse,6.530056588949341,-0.06280300871887778,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,4,rmse,9.706111433504722,-0.0843230674369373,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,add_calendar_wind,temporal,-1,rmse,10.013449640857875,-0.04231149849622913,-0.06727972393759067,-0.017343273054867582,42,Supplementary leakage-free cyclical calendar + wind speed
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,0,rmse,8.366512096560776,0.6742493780551957,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,1,rmse,11.843114531855248,0.025404821113417242,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,2,rmse,14.449581643281375,0.06404247436815069,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,3,rmse,6.700104608865693,0.10724501119747387,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,4,rmse,9.78893495774404,-0.0014995431976192464,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_temperature_celsius,temporal,-1,rmse,10.229649567661427,0.17388842830732365,0.022370606039949337,0.4258104178367699,42,Single-feature LOO: removed temperature_celsius
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,0,rmse,7.862216187432364,0.1699534689267841,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,1,rmse,11.836976668056902,0.019266957315071664,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,2,rmse,14.399216084915995,0.013676916002770767,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,3,rmse,6.726617337250623,0.13375773958240433,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,4,rmse,9.827376604315578,0.03694210337391901,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_pressure_mb,temporal,-1,rmse,10.130480576394294,0.07471943704018998,0.020565970001920775,0.13257702073556565,42,Single-feature LOO: removed pressure_mb
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,0,rmse,7.748024829314051,0.05576211080847138,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,1,rmse,11.89426781533918,0.0765581045973498,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,2,rmse,14.36657398792245,-0.018965180990774044,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,3,rmse,6.665688822661891,0.07282922499367217,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,4,rmse,9.743491874000474,-0.046942626941184784,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_u,temporal,-1,rmse,10.08360946584761,0.0278483264935069,-0.015210701011089256,0.07090735399810306,42,Single-feature LOO: removed wind_u
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,0,rmse,7.751359543199059,0.0590968246934791,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,1,rmse,11.804385933054819,-0.013323777687011429,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,2,rmse,14.347584945436195,-0.037954223477029814,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,3,rmse,6.629512090972451,0.03665249330423226,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,4,rmse,9.771789416135942,-0.01864508480571736,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_wind_v,temporal,-1,rmse,10.060926385759695,0.005165246405590551,-0.025304478850501154,0.03905957651579044,42,Single-feature LOO: removed wind_v
+mlp_pm25,G14,feature_group,remove_NO2,temporal,0,rmse,7.76194414038973,0.06968142188414994,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_NO2,temporal,1,rmse,11.865479031728883,0.047769320987052666,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_NO2,temporal,2,rmse,14.346335423244424,-0.03920374566880014,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_NO2,temporal,3,rmse,6.728435800579119,0.1355762029109,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_NO2,temporal,4,rmse,9.703077667155132,-0.08735683378652759,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_NO2,temporal,-1,rmse,10.081054412619457,0.025293273265354976,-0.04107036758472056,0.0916569141154305,42,Single-feature LOO: removed NO2
+mlp_pm25,G14,feature_group,remove_CO,temporal,0,rmse,7.762962869301015,0.07070015079543523,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_CO,temporal,1,rmse,11.821219260244023,0.0035095495021923995,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_CO,temporal,2,rmse,14.33933938224422,-0.04619978666900515,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_CO,temporal,3,rmse,6.541240259433858,-0.051619338234361045,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_CO,temporal,4,rmse,9.77851475651024,-0.011919744431418522,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_CO,temporal,-1,rmse,10.04865530554667,-0.007105833807431417,-0.041511598847630185,0.03279813273082741,42,Single-feature LOO: removed CO
+mlp_pm25,G14,feature_group,remove_O3,temporal,0,rmse,7.80784903348097,0.11558631497539018,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,feature_group,remove_O3,temporal,1,rmse,11.869819818067084,0.05211010732525345,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,feature_group,remove_O3,temporal,2,rmse,14.339892102838107,-0.04564706607511759,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,feature_group,remove_O3,temporal,3,rmse,6.603333069069222,0.010473471401002854,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,feature_group,remove_O3,temporal,4,rmse,9.795957341058134,0.005522840116475081,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,feature_group,remove_O3,temporal,-1,rmse,10.083370272902703,0.027609133548600794,-0.01586165015672485,0.07354117754563524,42,Single-feature LOO: removed O3
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,0,rmse,7.810398310875077,0.11813559236949711,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,1,rmse,11.794767712195116,-0.02294199854671497,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,2,rmse,14.330403162875744,-0.05513600603748081,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,3,rmse,6.52617829444342,-0.06668130322479904,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,4,rmse,9.774424989545286,-0.016009511396372744,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,without_missing_indicator,temporal,-1,rmse,10.04723449398693,-0.00852664536717409,-0.05423788542165013,0.05665225193492755,42,Median imputation without Sentinel-5P missing flags
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,0,rmse,7.774351683521435,0.08208896501585539,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,1,rmse,11.832124532071562,0.014414821329731708,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,2,rmse,14.35865319488238,-0.026885974030843585,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,3,rmse,6.570642800481699,-0.0222167971865197,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,4,rmse,9.77699832393056,-0.01343617701109956,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,standard_scaler,temporal,-1,rmse,10.062554106977526,0.00679296762342485,-0.022328343889165225,0.04675914846929086,42,StandardScaler instead of RobustScaler
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,0,rmse,7.691803885105438,-0.0004588334001418559,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,1,rmse,11.818701269476817,0.000991558734986242,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,2,rmse,14.376050094456007,-0.009489074457217583,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,3,rmse,6.6196792884462985,0.026819690778079774,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,4,rmse,9.78859294111702,-0.0018415598246388498,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,knn_imputer,temporal,-1,rmse,10.058965495720315,0.0032043563662135454,-0.0055868996073616724,0.01590828110679112,42,KNNImputer(k=5) instead of median imputer
+mlp_pm25,G14,preprocessing,log1p_target,temporal,0,rmse,7.681249527264961,-0.011013191240619058,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,preprocessing,log1p_target,temporal,1,rmse,11.970384373879758,0.15267466313792788,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,preprocessing,log1p_target,temporal,2,rmse,14.603884329877648,0.21834516096442336,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,preprocessing,log1p_target,temporal,3,rmse,7.165856030416465,0.572996432748246,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,preprocessing,log1p_target,temporal,4,rmse,10.046411570017574,0.25597706907591444,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,preprocessing,log1p_target,temporal,-1,rmse,10.293557166291281,0.23779602693717852,0.0871995213865091,0.42552820609171604,42,"log1p target transform, evaluated on original PM2.5 scale"
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,0,rmse,12.201480161466222,4.509217442960642,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,1,rmse,6.674247569772984,-5.143462140968847,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,2,rmse,8.962554338643475,-5.422984830269749,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,3,rmse,11.238382609807202,4.645523012138983,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,4,rmse,9.802359018629799,0.011924517688139957,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,random_diagnostic,random_diagnostic,-1,rmse,9.775804739663936,-0.2799563996901663,-4.224193884957811,3.6642810855774774,42,Optimism gap: random K-Fold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,0,rmse,11.326910708090194,3.6346479895846144,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,1,rmse,11.42267401067674,-0.39503570006509037,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,2,rmse,11.425975229743187,-2.959563939170037,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,3,rmse,7.763984268904578,1.1711246712363597,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,4,rmse,7.628554177614287,-2.161880323327372,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE
+mlp_pm25,G14,validation_scheme,spatial_group_cv,spatial,-1,rmse,9.913619679005796,-0.14214146034830505,-2.127584845011982,1.9826376633325662,42,Spatial GroupKFold RMSE minus temporal RMSE

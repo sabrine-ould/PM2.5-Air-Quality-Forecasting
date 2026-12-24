@@ -1,0 +1,10 @@
+model_group,model_a,model_b,comparison_axis,spearman_rho,jaccard_top5,rho_threshold_met,jaccard_threshold_met,notes
+G14,mlp_pm25_temporal,mlp_pm25_temporal,across_folds,0.5357142857142858,0.6380952380952382,False,True,Mean across 10 fold pairs (temporal); top3_jaccard=0.360
+G14,mlp_pm25_spatial,mlp_pm25_spatial,across_folds,0.6714285714285715,0.7333333333333333,False,True,Mean across 10 fold pairs (spatial); top3_jaccard=0.700
+G14,mlp_pm25_random_diagnostic,mlp_pm25_random_diagnostic,across_folds,0.9333333333333333,0.7333333333333333,True,True,Mean across 10 fold pairs (random_diagnostic); top3_jaccard=1.000
+G14,mlp_pm25_temporal,mlp_pm25_spatial,across_schemes,0.9285714285714287,1.0,True,True,temporal vs spatial; top3_jaccard=0.500
+G14,mlp_pm25_temporal,mlp_pm25_random_diagnostic,across_schemes,0.8095238095238096,0.6666666666666666,True,True,temporal vs random_diagnostic; top3_jaccard=0.500
+G14,mlp_pm25_spatial,mlp_pm25_random_diagnostic,across_schemes,0.9523809523809524,0.6666666666666666,True,True,spatial vs random_diagnostic; top3_jaccard=1.000
+G14,mlp_pm25,hgb_pm25,across_models,0.8095238095238096,0.6666666666666666,True,True,Temporal CV permutation rank comparison; top3_jaccard=0.500
+G14,mlp_pm25,lasso_pm25,across_models,0.7857142857142858,1.0,False,True,Temporal CV permutation rank comparison; top3_jaccard=0.500
+G14,mlp_pm25,ridge_pm25,across_models,0.8095238095238096,1.0,True,True,Temporal CV permutation rank comparison; top3_jaccard=0.500
