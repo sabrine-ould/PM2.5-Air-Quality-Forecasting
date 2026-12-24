@@ -1,0 +1,57 @@
+{
+    "model_id": "mlp_pm25",
+    "model_group": "G14",
+    "seed": 42,
+    "best_parameters": {
+        "hidden_layer_sizes": [
+            256,
+            128
+        ],
+        "activation": "relu",
+        "solver": "adam",
+        "learning_rate_init": 0.0001,
+        "alpha": 1.0,
+        "scaler": "robust",
+        "imputer": "median",
+        "add_missing_indicator": true,
+        "early_stopping": true,
+        "max_iter": 150,
+        "batch_size": 256
+    },
+    "evaluation": {
+        "model_id": "mlp_pm25",
+        "model": "MLP_G14",
+        "model_group": "G14",
+        "n_train_samples": 31172,
+        "n_test_samples": 9221,
+        "n_features": 8,
+        "RMSE": 6.293243383459492,
+        "RMSE_ci95_low": 5.930266003181873,
+        "RMSE_ci95_high": 6.7858955553885325,
+        "MAE": 4.2635562712281025,
+        "MAE_ci95_low": 4.1714029113104,
+        "MAE_ci95_high": 4.361317674296947,
+        "R2": 0.1696398662544505,
+        "R2_ci95_low": 0.1523861655509615,
+        "R2_ci95_high": 0.1893584086748759,
+        "MAPE": 118.4605847658928,
+        "sMAPE": 45.98442607751882,
+        "NRMSE": 0.6434259531291754,
+        "MASE": 0.7980293891895845,
+        "fit_time_sec": 47.12729900004342,
+        "inference_time_sec": 0.02013909991364926,
+        "inference_time_per_sample_us": 2.184047274010331,
+        "model_size_mb": 0.8404788970947266,
+        "n_parameters": 36097,
+        "n_iterations": 129,
+        "test_start": "2025-01-01"
+    },
+    "software": {
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "sklearn": "1.9.1",
+        "joblib": "1.6.0"
+    },
+    "hardware": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel (12 cores); Windows; no GPU"
+}
