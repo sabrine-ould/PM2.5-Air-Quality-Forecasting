@@ -1,0 +1,36 @@
+{
+    "model_id": "mlp_pm25",
+    "model": "MLP_G14",
+    "group": "G14",
+    "optimizer": "Optuna-TPE",
+    "trials": 50,
+    "unique_configurations_evaluated": 23,
+    "seed": 42,
+    "protocol": "temporal",
+    "selection_metric": "mean_validation_RMSE",
+    "max_iter": 150,
+    "batch_size": 256,
+    "alpha": 1.0,
+    "scaler": "robust",
+    "add_missing_indicator": true,
+    "early_stopping": true,
+    "best_parameters": {
+        "hidden_layer_sizes": [
+            256,
+            128
+        ],
+        "activation": "relu",
+        "solver": "adam",
+        "learning_rate_init": 0.0001,
+        "alpha": 1.0,
+        "scaler": "robust",
+        "imputer": "median",
+        "add_missing_indicator": true,
+        "early_stopping": true,
+        "max_iter": 150,
+        "batch_size": 256
+    },
+    "best_mean_validation_RMSE": 10.055761139354102,
+    "search_time_sec": 524.581845000037,
+    "final_test_used": false
+}
