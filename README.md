@@ -8,7 +8,7 @@
 
 ## 1. Project Overview
 
-This repository implements the complete, leakage-free **Part 1 (EDA & Temporal Diagnostics)** and **Part 2 (Modeling, Robustness, Statistical Analysis, Controlled Ablation, Explainability, and Future Test Evaluation)** workflow for daily surface **PM2.5 forecasting (µg/m³)** across 80 Mediterranean monitoring stations using the professor-provided shared cleaned dataset (`Data/processed/shared_cleaned_dataset.csv`, 40,393 rows) and unchanged 5-fold cross-validation splits (`folds_temporal.json`, `folds_spatial.json`, `folds_standard.json`).
+This repository implements the complete, leakage-free **Part 1 (EDA & Temporal Diagnostics)**, **Part 2 (Modeling, Validation, Robustness & Ablation)**, and **Part 3 (Statistical Testing & Explainability)** workflow for daily surface **PM2.5 forecasting (µg/m³)** across 80 Mediterranean monitoring stations using the professor-provided shared cleaned dataset (`Data/processed/shared_cleaned_dataset.csv`, 40,393 rows) and unchanged 5-fold cross-validation splits (`folds_temporal.json`, `folds_spatial.json`, `folds_standard.json`).
 
 ---
 
@@ -45,19 +45,23 @@ PM2.5-Air-Quality-Forecasting-main/
 │   ├── train.py                                # 3-scheme CV training, results.csv, experiments.csv
 │   ├── robustness.py                           # 10%–100% training size, station map, Top-3 HP robustness
 │   ├── ablation.py                             # 3-axis controlled ablation (feature/preprocessing/CV)
-│   ├── explainability.py                       # 10-repeat permutation importance, stability & local cases
-│   └── test_evaluation.py                      # Future test evaluation & Wilcoxon/Holm comparisons.csv
+│   ├── explainability.py                       # Part 3: 10-repeat perm importance (all 7 models), linear CIs, stability & Top-3 local cases
+│   ├── statistical_tests.py                    # Part 3: Paired Wilcoxon, Holm, bootstrap CIs, 10k permutations & optimism gaps
+│   └── test_evaluation.py                      # Independent 2025–2026 future test evaluation
 ├── scripts/
 │   ├── run_eda.py
 │   ├── run_training.py
 │   ├── run_ablation.py
 │   ├── run_explicability.py
-│   └── run_evaluation.py
+│   ├── run_evaluation.py
+│   └── run_statistical_tests.py                # Part 3 statistical testing runner (reuses saved Part 2 folds/model)
 ├── Results/                                    # All 9 standardized CSVs (+ Results/consolidated/)
-├── figures/                                    # All high-resolution (300 DPI) Part 1 & Part 2 figures
-├── reports/technical_report.pdf                # 15-section English technical report (12 pages + appendices)
-├── Presentation/slides.pdf                     # 14-slide 15-minute oral defense deck
-├── main.py                                     # Full end-to-end Part 2 runner
+├── figures/                                    # All 300 DPI Part 1, Part 2 & Part 3 figures
+├── reports/
+│   ├── Part3_Statistical_Testing_and_Explainability_Report.pdf  # Dedicated Part 3 technical report
+│   └── Complete_Project_Summary_Report.pdf                      # Complete 10-page project summary (Parts 1–3)
+├── Presentation/Oral_Defense_Presentation.pdf  # 15-slide oral defense presentation
+├── main.py                                     # Full end-to-end pipeline runner
 └── requirements.txt                            # Exact pinned dependency versions
 ```
 
@@ -83,6 +87,7 @@ python main.py
 python -m scripts.run_training       # 50-trial Optuna-TPE + 7-model 3-protocol CV
 python -m src.robustness             # Training-size (10%–100%), spatial map, Top-3 HP robustness
 python -m scripts.run_ablation       # Controlled 3-axis ablation study
-python -m scripts.run_explicability  # Permutation importance, ranking stability, Top-3 local cases
-python -m scripts.run_evaluation     # Independent 2025–2026 future test + Wilcoxon comparisons
+python -m scripts.run_explicability      # Part 3: Permutation importance (all 7 models), linear CIs, stability & Top-3 local cases
+python -m scripts.run_evaluation         # Independent 2025–2026 future test evaluation
+python -m scripts.run_statistical_tests  # Part 3: Paired Wilcoxon, Holm, 10k permutations & optimism gaps (comparisons.csv)
 ```

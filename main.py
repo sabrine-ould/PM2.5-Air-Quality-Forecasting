@@ -11,8 +11,9 @@ STEPS = [
     ("Training and Hyperparameter Optimization", "scripts.run_training"),
     ("Robustness Analysis", "src.robustness"),
     ("Ablation Study", "scripts.run_ablation"),
-    ("Explainability", "scripts.run_explicability"),
+    ("Explainability & Stability (Part 3)", "scripts.run_explicability"),
     ("Final Test Evaluation", "scripts.run_evaluation"),
+    ("Statistical Testing & Optimism Gaps (Part 3)", "scripts.run_statistical_tests"),
 ]
 
 

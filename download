@@ -1,0 +1,14 @@
+# Dataset files
+
+# Python temporary files
+__pycache__/
+*.pyc
+.spyproject/
+
+# Virtual environments
+.venv/
+venv/
+
+# System files
+.DS_Store
+Thumbs.db
